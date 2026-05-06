@@ -13,15 +13,18 @@ flowchart LR
     S -- ranked findings --> A
 ```
 
-## Tools exposed
+## Tools exposed (implemented)
 
 | Tool | Returns |
 |---|---|
 | `list_alarms_in_alarm(region)` | All CloudWatch alarms currently in `ALARM` state |
 | `get_metric_stats(namespace, metric, dimensions, period_min, hours)` | Datapoints for a metric over the last N hours |
-| `top_metrics_by_breach(region, hours)` | Metrics that breached their threshold most in last N hours |
 | `recent_log_errors(log_group, hours)` | Recent ERROR / Exception lines from a log group |
-| `summarize_health(region)` | One-shot health snapshot: alarms in ALARM + breach counts + top error logs |
+| `summarize_health(region)` | One-shot health snapshot: alarms in ALARM + count by namespace |
+
+## Roadmap
+
+- `top_metrics_by_breach(region, hours)` — metrics that breached their threshold most in last N hours (needs CloudWatch metric history aggregation)
 
 ## Why MCP
 
